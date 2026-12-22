@@ -20,4 +20,4 @@ struct RngInf {
 float addAngle(float angle, float delta);
 float normalizeAngle(float angle);
 
-void rotateVector(D3DXVECTOR3 *vector, D3DXVECTOR3 *out, float angle);
+void rotateVector(D3DXVECTOR3 &vector, D3DXVECTOR3 &out, float angle);
