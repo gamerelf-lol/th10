@@ -32,3 +32,21 @@ float RngInf::randFloat() {
 float RngInf::randFloatSigned() {
     return (float)randInt() / (float)INT_MAX - 1.0f;
 }
+
+float addAngle(float angle, float delta) {
+    int i = 0;
+    angle += delta;
+    while (angle > PI) {
+        angle -= TAU;
+        if (i++ > 32) {
+            break;
+        }
+    }
+    while (angle < -PI) {
+        angle += TAU;
+        if (i++ > 32) {
+            break;
+        }
+    }
+    return angle;
+}

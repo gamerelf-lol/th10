@@ -1,6 +1,9 @@
 #include <windows.h>
 #include <limits.h>
 
+#define PI 3.14159265f
+#define TAU 6.2831853f
+
 struct RngInf {
     u_short seed;
     u_int count;
@@ -11,3 +14,5 @@ struct RngInf {
     float randFloat();
     float randFloatSigned();
 };
+
+float addAngle(float angle, float delta);

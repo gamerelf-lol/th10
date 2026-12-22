@@ -7,3 +7,4 @@ __security_check_cookie,0x00458EA5,library
 __security_cookie,0x00473660,global
 RngInf::randFloat,0x0044BB20,function
 RngInf::randFloatSigned,0x0044BB90,function
+addAngle,0x0044BC10,function
