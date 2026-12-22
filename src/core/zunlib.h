@@ -1,5 +1,7 @@
 #include <windows.h>
 #include <limits.h>
+#include <math.h>
+#include <d3dx9.h>
 
 #define PI 3.14159265f
 #define TAU 6.2831853f
@@ -17,3 +19,5 @@ struct RngInf {
 
 float addAngle(float angle, float delta);
 float normalizeAngle(float angle);
+
+void rotateVector(D3DXVECTOR3 *vector, D3DXVECTOR3 *out, float angle);

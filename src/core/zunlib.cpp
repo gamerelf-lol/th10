@@ -68,3 +68,10 @@ float normalizeAngle(float angle) {
     }
     return angle;
 }
+
+void rotateVector(D3DXVECTOR3 &vector, D3DXVECTOR3 &out, float angle) {
+    float sin = sinf(angle);
+    float cos = cosf(angle);
+    out.x = cos * vector.x - sin * vector.y;
+    out.y = sin * vector.x + cos * vector.y;
+}

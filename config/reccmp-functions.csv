@@ -9,3 +9,4 @@ RngInf::randFloat,0x0044BB20,function
 RngInf::randFloatSigned,0x0044BB90,function
 addAngle,0x0044BC10,function
 normalizeAngle,0x0044BC70,function
+rotateVector,0x0044BCD0,function

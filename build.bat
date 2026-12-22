@@ -6,8 +6,13 @@ if not defined MSVC71-ROOT-PATH (
     echo set "MSVC71-ROOT-PATH=C:\path\to\msvc71-root"
     exit /b 1
 )
+if not defined DXSDK-PATH (
+    echo DXSDK-PATH is not set. Write the path of dxsdk_oct2006 into local.bat:
+    echo set "DXSDK-PATH=C:\path\to\dxsdk_oct2006"
+    exit /b 1
+)
 set "VC=%MSVC71-ROOT-PATH%\Vc7"
-set "INCLUDE=%VC%\include;%VC%\PlatformSDK\Include"
+set "INCLUDE=%VC%\include;%VC%\PlatformSDK\Include;%DXSDK-PATH%\Include"
 set "LIB=%VC%\lib;%VC%\PlatformSDK\Lib"
 set "PATH=%VC%\bin;%PATH%"
 cd /d "%~dp0"
