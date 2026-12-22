@@ -16,3 +16,4 @@ struct RngInf {
 };
 
 float addAngle(float angle, float delta);
+float normalizeAngle(float angle);

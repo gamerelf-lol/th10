@@ -33,9 +33,27 @@ float RngInf::randFloatSigned() {
     return (float)randInt() / (float)INT_MAX - 1.0f;
 }
 
+// also normalizes the angle
 float addAngle(float angle, float delta) {
     int i = 0;
     angle += delta;
+    while (angle > PI) {
+        angle -= TAU;
+        if (i++ > 32) {
+            break;
+        }
+    }
+    while (angle < -PI) {
+        angle += TAU;
+        if (i++ > 32) {
+            break;
+        }
+    }
+    return angle;
+}
+
+float normalizeAngle(float angle) {
+    int i = 0;
     while (angle > PI) {
         angle -= TAU;
         if (i++ > 32) {
