@@ -8,10 +8,23 @@ u_short RngInf::randShort() {
 }
 
 u_int RngInf::randInt() {
-    return ((u_int)randShort() << 16) | randShort();
+    return (u_int)randShort() << 16 | randShort();
 }
 
 // unused copy of RngInf::randInt()
 u_int RngInf::randInt2() {
-    return ((u_int)randShort() << 16) | randShort();
+    return (u_int)randShort() << 16 | randShort();
+}
+
+u_int RngInf::randSkip() {
+    u_short result[4];
+    result[0] = randShort();
+    result[1] = randShort();
+    result[2] = randShort();
+    result[3] = randShort();
+    return *(u_int *)result;
+}
+
+float RngInf::randFloat() {
+    return (float)randInt() / (float)UINT_MAX;
 }
