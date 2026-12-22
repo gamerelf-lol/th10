@@ -118,3 +118,13 @@ void CursorInf::push() {
     }
     disabledCount = 0;
 }
+
+void CursorInf::pop() {
+    depth--;
+    if (depth < 0) {
+        depth = 0;
+    }
+    current = savedCurrent[depth];
+    count = savedCount[depth];
+    disabledCount = 0;
+}

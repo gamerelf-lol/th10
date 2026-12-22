@@ -28,6 +28,7 @@ struct CursorInf {
     int wraps;
     int disabledCount;
     void push();
+    void pop();
 };
 
 float addAngle(float angle, float delta);
