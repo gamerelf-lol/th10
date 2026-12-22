@@ -128,3 +128,35 @@ void CursorInf::pop() {
     count = savedCount[depth];
     disabledCount = 0;
 }
+
+int CursorInf::move(int amount) {
+    if (count <= 0) {
+        return current;
+    }
+    retry:
+        current += amount;
+        while (current >= count) {
+            if (wraps) {
+                current -= count;
+            } else {
+                current = count - 1;
+            }
+        }
+        while (current < 0) {
+            if (wraps) {
+                current += count;
+            } else {
+                current = 0;
+            }
+        }
+        for (int i = 0; i < disabledCount; i++) {
+            if (disabled[i] == current) {
+                goto retry;
+            }
+        }
+        return current;
+}
+
+TimerInf::TimerInf() {
+    flags &= ~1;
+}

@@ -29,6 +29,16 @@ struct CursorInf {
     int disabledCount;
     void push();
     void pop();
+    int move(int amount);
+};
+
+struct TimerInf {
+    int previous;
+    int current;
+    float currentF;
+    void *speed;
+    u_int flags;
+    TimerInf();
 };
 
 float addAngle(float angle, float delta);
