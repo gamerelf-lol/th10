@@ -19,6 +19,6 @@ cd /d "%~dp0"
 if not exist build mkdir build
 cl /nologo /c /TP /MT /O2 /Gz /Gy /GF /Oi /DNDEBUG /GL /GS /EHsc /Isrc /Fobuild\ /Fdbuild\ src\core\main.cpp src\core\zunlib.cpp /Zi
 if errorlevel 1 exit /b 1
-link /nologo /ltcg /subsystem:windows /incremental:no /fixed /base:0x00400000 /opt:noref /opt:noicf /opt:nowin98 /out:build\th10.exe /map:build\th10.map build\main.obj build\zunlib.obj /debug /pdb:build\th10.pdb
+link /nologo /ltcg /subsystem:windows /incremental:no /fixed /base:0x00400000 /opt:noref /opt:noicf /opt:nowin98 /out:build\th10.exe /map:build\th10.map build\main.obj build\zunlib.obj /debug /pdb:build\th10.pdb user32.lib
 if errorlevel 1 exit /b 1
 echo Built build\th10.exe.
