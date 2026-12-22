@@ -1,3 +1,4 @@
 name,address,type
 RngInf::randShort,0x0044B9B0,function
 RngInf::randInt,0x0044B9E0,function
+RngInf::randInt2,0x0044BA30,function

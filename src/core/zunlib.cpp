@@ -10,3 +10,8 @@ u_short RngInf::randShort() {
 u_int RngInf::randInt() {
     return ((u_int)randShort() << 16) | randShort();
 }
+
+// unused copy of RngInf::randInt()
+u_int RngInf::randInt2() {
+    return ((u_int)randShort() << 16) | randShort();
+}
