@@ -1,0 +1,5 @@
+reference/
+build/
+local.bat
+.vscode
+reccmp-user.yml

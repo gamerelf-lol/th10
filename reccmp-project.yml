@@ -1,0 +1,20 @@
+targets:
+  TH10:
+    filename: th10.exe
+    source_root: src
+    hash:
+      sha256: 2f14760b6fbbf57549541583283badb9a19a4222b90f0a146d5aa17f01dc9040
+    data_sources: [
+      config/reccmp-functions.csv
+    ]
+    encoding:
+    ghidra:
+      ignore_types: []
+      ignore_functions: []
+      name_substitutions: []
+      allow_hash_mismatch: false
+    report:
+      ignore_functions: []
+      ignore_variables: []
+      icon:
+    marker_aliases: {}
