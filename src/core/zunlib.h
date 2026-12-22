@@ -17,6 +17,19 @@ struct RngInf {
     float randFloatSigned();
 };
 
+struct CursorInf {
+    int current;
+    int previous;
+    int count;
+    int savedCurrent[16];
+    int savedCount[16];
+    int depth;
+    int disabled[16];
+    int wraps;
+    int disabledCount;
+    void push();
+};
+
 float addAngle(float angle, float delta);
 float normalizeAngle(float angle);
 

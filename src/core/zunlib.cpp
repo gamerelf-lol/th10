@@ -108,3 +108,13 @@ int getWindowsVersion() {
             return info.dwMajorVersion * 1000 + info.dwMinorVersion * 10;
     }
 }
+
+void CursorInf::push() {
+    savedCurrent[depth] = current;
+    savedCount[depth] = count;
+    depth++;
+    if (depth >= 16) {
+        depth = 15;
+    }
+    disabledCount = 0;
+}
