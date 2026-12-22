@@ -82,3 +82,29 @@ bool checkWindowClass(char *className) {
     return FindWindowA(className, NULL) != NULL;
 }
 
+// unused
+int getWindowsVersion() {
+    OSVERSIONINFO info;
+    memset(&info, 0, sizeof(OSVERSIONINFO));
+    info.dwOSVersionInfoSize = sizeof(OSVERSIONINFO);
+    GetVersionEx(&info);
+    switch (info.dwPlatformId) {
+        default:
+            return -1;
+        case VER_PLATFORM_WIN32s:
+            return 31;
+        case VER_PLATFORM_WIN32_WINDOWS:
+            if (info.dwMajorVersion == 4) {
+                if (info.dwMinorVersion != 0) {
+                    return 98;
+                }
+                return 95;
+            }
+            return info.dwMajorVersion * 100 + info.dwMinorVersion;
+        case VER_PLATFORM_WIN32_NT:
+            if (info.dwMajorVersion == 5) {
+                return 2000;
+            }
+            return info.dwMajorVersion * 1000 + info.dwMinorVersion * 10;
+    }
+}

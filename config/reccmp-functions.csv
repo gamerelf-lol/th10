@@ -11,3 +11,4 @@ addAngle,0x0044BC10,function
 normalizeAngle,0x0044BC70,function
 rotateVector,0x0044BCD0,function
 checkWindowClass,0x0044BD00,function
+getWindowsVersion,0x0044BD10,function

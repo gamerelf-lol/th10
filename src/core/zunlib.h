@@ -22,4 +22,6 @@ float normalizeAngle(float angle);
 
 void rotateVector(D3DXVECTOR3 &vector, D3DXVECTOR3 &out, float angle);
 
-bool checkWindowClass(char *name);
+bool checkWindowClass(char *className);
+
+int getWindowsVersion();
