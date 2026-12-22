@@ -9,4 +9,5 @@ struct RngInf {
     u_int randInt2();
     u_int randSkip();
     float randFloat();
+    float randFloatSigned();
 };

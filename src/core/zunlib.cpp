@@ -28,3 +28,7 @@ u_int RngInf::randSkip() {
 float RngInf::randFloat() {
     return (float)randInt() / (float)UINT_MAX;
 }
+
+float RngInf::randFloatSigned() {
+    return (float)randInt() / (float)INT_MAX - 1.0f;
+}
