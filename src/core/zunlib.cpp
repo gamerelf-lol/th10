@@ -190,3 +190,7 @@ int TimerInf::increment() {
     }
     return currTime;
 }
+
+float TimerInf::getGameSpeed() {
+    return speed->scale;
+}

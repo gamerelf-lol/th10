@@ -18,5 +18,6 @@ CursorInf::move,0x0044BEA0,function
 TimerInf::TimerInf,0x0044BF20,function
 TimerInf::setGameSpeed,0x0044BF30,function
 TimerInf::add,0x0044BF40,function
-__ftol2,0x00463B2C,library
+_ftol2,0x00463B2C,library
 TimerInf::increment,0x0044BFA0,function
+TimerInf::getGameSpeed,0x0044BFF0,function
