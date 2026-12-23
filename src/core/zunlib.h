@@ -46,6 +46,7 @@ struct TimerInf {
     TimerInf();
     void setGameSpeed(GameSpeedInf &newSpeed);
     void add(float amount);
+    int increment();
 };
 
 float addAngle(float angle, float delta);

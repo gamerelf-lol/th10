@@ -179,3 +179,16 @@ void TimerInf::add(float amount) {
     }
     currTime = (int)exactTime;
 }
+
+// unused
+int TimerInf::increment() {
+    prevTime = currTime;
+    if (speed->scale > 0.99f && speed->scale < 1.01f) {
+        currTime++;
+        exactTime += 1.0f;
+    } else {
+        exactTime += speed->scale;
+        currTime = (int)exactTime;
+    }
+    return currTime;
+}
