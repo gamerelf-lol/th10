@@ -1,6 +1,5 @@
 #include "core/zunlib.h"
 
-// unused
 u_short RngInf::randShort() {
     u_short temp = (seed ^ 38448) - 25939;
     seed = (temp >> 14) + (temp << 2);
@@ -71,7 +70,6 @@ float normalizeAngle(float angle) {
     return angle;
 }
 
-// unused
 void rotateVector(D3DXVECTOR3 &in, D3DXVECTOR3 &out, float angle) {
     float sin = sinf(angle);
     float cos = cosf(angle);
@@ -159,7 +157,6 @@ int CursorInf::move(int amount) {
         return currEntry;
 }
 
-// unused
 TimerInf::TimerInf() {
     flags &= ~1;
 }
@@ -182,7 +179,6 @@ void TimerInf::add(float amount) {
     currTime = (int)exactTime;
 }
 
-// unused
 int TimerInf::increment() {
     prevTime = currTime;
     if (speed->scale > 0.99f && speed->scale < 1.01f) {
