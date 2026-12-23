@@ -1,5 +1,6 @@
 #include "core/zunlib.h"
 
+// unused
 u_short RngInf::randShort() {
     u_short temp = (seed ^ 38448) - 25939;
     seed = (temp >> 14) + (temp << 2);
@@ -16,6 +17,7 @@ u_int RngInf::randInt2() {
     return (u_int)randShort() << 16 | randShort();
 }
 
+// unused
 u_int RngInf::randSkip() {
     u_short result[4];
     result[0] = randShort();
