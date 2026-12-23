@@ -16,3 +16,4 @@ CursorInf::push,0x0044BE20,function
 CursorInf::pop,0x0044BE70,function
 CursorInf::move,0x0044BEA0,function
 TimerInf::TimerInf,0x0044BF20,function
+TimerInf::setGameSpeed,0x0044BF30,function

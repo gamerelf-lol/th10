@@ -32,13 +32,19 @@ struct CursorInf {
     int move(int amount);
 };
 
+struct GameSpeedInf {
+    float value;
+    int counter;
+};
+
 struct TimerInf {
     int previous;
     int current;
     float currentF;
-    void *speed;
+    GameSpeedInf *speed;
     u_int flags;
     TimerInf();
+    void setGameSpeed(GameSpeedInf &newSpeed);
 };
 
 float addAngle(float angle, float delta);

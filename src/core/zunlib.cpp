@@ -157,6 +157,15 @@ int CursorInf::move(int amount) {
         return current;
 }
 
+// unused
 TimerInf::TimerInf() {
     flags &= ~1;
+}
+
+// unused
+void TimerInf::setGameSpeed(GameSpeedInf &newSpeed) {
+    if (speed != NULL) {
+        speed->counter--;
+    }
+    speed = &newSpeed;
 }
