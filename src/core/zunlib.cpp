@@ -3,7 +3,7 @@
 u_short RngInf::randShort() {
     u_short temp = (seed ^ 38448) - 25939;
     seed = (temp >> 14) + (temp << 2);
-    count++;
+    numDraws++;
     return seed;
 }
 
@@ -70,11 +70,11 @@ float normalizeAngle(float angle) {
 }
 
 // unused
-void rotateVector(D3DXVECTOR3 &vector, D3DXVECTOR3 &out, float angle) {
+void rotateVector(D3DXVECTOR3 &in, D3DXVECTOR3 &out, float angle) {
     float sin = sinf(angle);
     float cos = cosf(angle);
-    out.x = cos * vector.x - sin * vector.y;
-    out.y = sin * vector.x + cos * vector.y;
+    out.x = cos * in.x - sin * in.y;
+    out.y = sin * in.x + cos * in.y;
 }
 
 // unused
@@ -110,13 +110,13 @@ int getWindowsVersion() {
 }
 
 void CursorInf::push() {
-    savedCurrent[depth] = current;
-    savedCount[depth] = count;
+    savedEntries[depth] = currEntry;
+    savedNumEntries[depth] = numEntries;
     depth++;
     if (depth >= 16) {
         depth = 15;
     }
-    disabledCount = 0;
+    numDisabled = 0;
 }
 
 void CursorInf::pop() {
@@ -124,37 +124,37 @@ void CursorInf::pop() {
     if (depth < 0) {
         depth = 0;
     }
-    current = savedCurrent[depth];
-    count = savedCount[depth];
-    disabledCount = 0;
+    currEntry = savedEntries[depth];
+    numEntries = savedNumEntries[depth];
+    numDisabled = 0;
 }
 
 int CursorInf::move(int amount) {
-    if (count <= 0) {
-        return current;
+    if (numEntries <= 0) {
+        return currEntry;
     }
     retry:
-        current += amount;
-        while (current >= count) {
+        currEntry += amount;
+        while (currEntry >= numEntries) {
             if (wraps) {
-                current -= count;
+                currEntry -= numEntries;
             } else {
-                current = count - 1;
+                currEntry = numEntries - 1;
             }
         }
-        while (current < 0) {
+        while (currEntry < 0) {
             if (wraps) {
-                current += count;
+                currEntry += numEntries;
             } else {
-                current = 0;
+                currEntry = 0;
             }
         }
-        for (int i = 0; i < disabledCount; i++) {
-            if (disabled[i] == current) {
+        for (int i = 0; i < numDisabled; i++) {
+            if (disabledEntries[i] == currEntry) {
                 goto retry;
             }
         }
-        return current;
+        return currEntry;
 }
 
 // unused
@@ -165,7 +165,17 @@ TimerInf::TimerInf() {
 // unused
 void TimerInf::setGameSpeed(GameSpeedInf &newSpeed) {
     if (speed != NULL) {
-        speed->counter--;
+        speed->numTimers--;
     }
     speed = &newSpeed;
+}
+
+void TimerInf::add(float amount) {
+    prevTime = currTime;
+    if (speed->scale > 0.99f && speed->scale < 1.01f) {
+        exactTime += amount;
+    } else {
+        exactTime += amount * speed->scale;
+    }
+    currTime = (int)exactTime;
 }

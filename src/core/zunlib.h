@@ -8,7 +8,7 @@
 
 struct RngInf {
     u_short seed;
-    u_int count;
+    u_int numDraws;
     u_short randShort();
     u_int randInt();
     u_int randInt2();
@@ -18,39 +18,40 @@ struct RngInf {
 };
 
 struct CursorInf {
-    int current;
-    int previous;
-    int count;
-    int savedCurrent[16];
-    int savedCount[16];
+    int currEntry;
+    int prevEntry;
+    int numEntries;
+    int savedEntries[16];
+    int savedNumEntries[16];
     int depth;
-    int disabled[16];
+    int disabledEntries[16];
     int wraps;
-    int disabledCount;
+    int numDisabled;
     void push();
     void pop();
     int move(int amount);
 };
 
 struct GameSpeedInf {
-    float value;
-    int counter;
+    float scale;
+    int numTimers;
 };
 
 struct TimerInf {
-    int previous;
-    int current;
-    float currentF;
+    int prevTime;
+    int currTime;
+    float exactTime;
     GameSpeedInf *speed;
     u_int flags;
     TimerInf();
     void setGameSpeed(GameSpeedInf &newSpeed);
+    void add(float amount);
 };
 
 float addAngle(float angle, float delta);
 float normalizeAngle(float angle);
 
-void rotateVector(D3DXVECTOR3 &vector, D3DXVECTOR3 &out, float angle);
+void rotateVector(D3DXVECTOR3 &in, D3DXVECTOR3 &out, float angle);
 
 bool checkWindowClass(char *className);
 
