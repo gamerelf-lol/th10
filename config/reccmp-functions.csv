@@ -21,3 +21,4 @@ TimerInf::add,0x0044BF40,function
 _ftol2,0x00463B2C,library
 TimerInf::increment,0x0044BFA0,function
 TimerInf::getGameSpeed,0x0044BFF0,function
+copyTextLine,0x0044C000,function

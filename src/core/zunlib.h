@@ -51,6 +51,7 @@ struct TimerInf {
 };
 
 float addAngle(float angle, float delta);
+
 float normalizeAngle(float angle);
 
 void rotateVector(D3DXVECTOR3 &in, D3DXVECTOR3 &out, float angle);
@@ -58,3 +59,5 @@ void rotateVector(D3DXVECTOR3 &in, D3DXVECTOR3 &out, float angle);
 bool checkWindowClass(char *className);
 
 int getWindowsVersion();
+
+u_char *copyTextLine(u_char *out, u_char *in, int size);

@@ -1,7 +1,7 @@
 #include "core/zunlib.h"
 
 u_short RngInf::randShort() {
-    u_short temp = (seed ^ 38448) - 25939;
+    u_short temp = (seed ^ 0x9630) - 0x6553;
     seed = (temp >> 14) + (temp << 2);
     numDraws++;
     return seed;
@@ -193,4 +193,21 @@ int TimerInf::increment() {
 
 float TimerInf::getGameSpeed() {
     return speed->scale;
+}
+
+// unused
+u_char *copyTextLine(u_char *out, u_char *in, int size) {
+    memset(out, 0, size);
+    for (int i = 0; *in != '\n' && *in != '\r' && size != 0; in++, size--) {
+        out[i++] = *in;
+        if ((*in >= 0x81 && *in <= 0x9f) || (*in >= 0xe0 && *in <= 0xfc)) {
+            in++;
+            size--;
+            out[i++] = *in;
+        }
+    }
+    while (*in == '\n' || *in == '\r') {
+        in++;
+    }
+    return in;
 }
