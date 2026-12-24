@@ -169,6 +169,10 @@ void TimerInf::setGameSpeed(GameSpeedInf &newSpeed) {
     speed = &newSpeed;
 }
 
+float TimerInf::getSpeedScale() {
+    return speed->scale;
+}
+
 void TimerInf::add(float amount) {
     prevTime = currTime;
     if (speed->scale > 0.99f && speed->scale < 1.01f) {
@@ -189,10 +193,6 @@ int TimerInf::increment() {
         currTime = (int)exactTime;
     }
     return currTime;
-}
-
-float TimerInf::getSpeedScale() {
-    return speed->scale;
 }
 
 // unused
