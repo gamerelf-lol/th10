@@ -22,3 +22,8 @@ _ftol2,0x00463B2C,library
 TimerInf::increment,0x0044BFA0,function
 TimerInf::getGameSpeed,0x0044BFF0,function
 copyTextLine,0x0044C000,function
+sumBytes,0x0044C070,function
+sumWordLowBytes,0x0044C080,function
+sumDwordLowBytes,0x0044C0B0,function
+WorkerThreadInf::WorkerThreadInf,0x0044C0E0,function
+WorkerThreadInf,0x004703E4,vtable

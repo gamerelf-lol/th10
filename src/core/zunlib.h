@@ -50,6 +50,15 @@ struct TimerInf {
     int increment();
 };
 
+struct WorkerThreadInf {
+    HANDLE thread;
+    u_int threadId;
+    int stopRequested;
+    int running;
+    WorkerThreadInf();
+    virtual ~WorkerThreadInf();
+};
+
 float addAngle(float angle, float delta);
 
 float normalizeAngle(float angle);
@@ -61,3 +70,9 @@ bool checkWindowClass(char *className);
 int getWindowsVersion();
 
 u_char *copyTextLine(u_char *out, u_char *in, int size);
+
+u_char sumBytes(u_char *data, int size);
+
+u_short sumWordLowBytes(u_short *data, int size);
+
+u_int sumDwordLowBytes(u_int *data, int size);

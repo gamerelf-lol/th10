@@ -191,7 +191,7 @@ int TimerInf::increment() {
     return currTime;
 }
 
-float TimerInf::getGameSpeed() {
+float TimerInf::getSpeedScale() {
     return speed->scale;
 }
 
@@ -210,4 +210,49 @@ u_char *copyTextLine(u_char *out, u_char *in, int size) {
         in++;
     }
     return in;
+}
+
+// unused
+u_char sumBytes(u_char *data, int size) {
+    u_char sum = 0;
+    while (size != 0) {
+        sum += *data++;
+        size--;
+    }
+    return sum;
+}
+
+// unused
+u_short sumWordLowBytes(u_short *data, int size) {
+    u_short sum = 0;
+    u_short *word = data;
+    size -= size & 1;
+    for (int i = 0; i < size; i += 2) {
+        sum = (u_char)(sum + *word);
+        word++;
+    }
+    return sum;
+}
+
+// unused
+u_int sumDwordLowBytes(u_int *data, int size) {
+    u_int sum = 0;
+    u_int *dword = data;
+    size -= size & 3;
+    for (int i = 0; i < size; i += 4) {
+        sum = (u_char)(sum + *dword);
+        dword++;
+    }
+    return sum;
+}
+
+WorkerThreadInf::WorkerThreadInf() {
+    thread = NULL;
+    threadId = 0;
+    stopRequested = 0;
+    running = 0;
+}
+
+// placeholder
+WorkerThreadInf::~WorkerThreadInf() {
 }
