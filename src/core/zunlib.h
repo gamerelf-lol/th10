@@ -45,9 +45,9 @@ struct TimerInf {
     u_int flags;
     TimerInf();
     void setGameSpeed(GameSpeedInf &newSpeed);
-    float getSpeedScale();
     void add(float amount);
     int increment();
+    float getSpeedScale();
 };
 
 struct WorkerThreadInf {
