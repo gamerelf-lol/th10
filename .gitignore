@@ -3,3 +3,7 @@ build/
 local.bat
 .vscode
 reccmp-user.yml
+build.bat
+reccmp-project.yml
+docs/
+scripts/
