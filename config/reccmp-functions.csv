@@ -27,3 +27,4 @@ sumWordLowBytes,0x0044C080,function
 sumDwordLowBytes,0x0044C0B0,function
 WorkerThreadInf::WorkerThreadInf,0x0044C0E0,function
 WorkerThreadInf,0x004703E4,vtable
+funcChainInf::~funcChainInf,0x00449A90,function

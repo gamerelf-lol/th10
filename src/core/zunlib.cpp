@@ -1,5 +1,11 @@
 #include "core/zunlib.h"
 
+funcChainInf::~funcChainInf() {
+    callback = NULL;
+    addedCallback = NULL;
+    deletedCallback = NULL;
+}
+
 u_short RngInf::randShort() {
     u_short temp = (seed ^ 0x9630) - 0x6553;
     seed = (temp >> 14) + (temp << 2);

@@ -6,6 +6,19 @@
 #define PI 3.14159265f
 #define TAU 6.2831853f
 
+typedef int (__fastcall *ChainCallback)(void *arg);
+
+struct funcChainInf {
+    int priority;
+    u_int flags;
+    ChainCallback callback;
+    ChainCallback addedCallback;
+    ChainCallback deletedCallback;
+    ~funcChainInf();
+};
+
+// latter portion of the file
+
 struct RngInf {
     u_short seed;
     u_int numDraws;
@@ -58,6 +71,8 @@ struct WorkerThreadInf {
     WorkerThreadInf();
     virtual ~WorkerThreadInf();
 };
+
+// latter portion of the file
 
 float addAngle(float angle, float delta);
 
