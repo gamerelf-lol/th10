@@ -8,13 +8,48 @@
 
 typedef int (__fastcall *ChainCallback)(void *arg);
 
+struct LinkInf {
+    void *owner;
+    LinkInf *next;
+    LinkInf *prev;
+    void initialize(void *newOwner) {
+        owner = newOwner;
+        next = NULL;
+        prev = NULL;
+    }
+    void insertAfter(LinkInf *node) {
+        if (next != NULL) {
+            node->next = next;
+            next->prev = node;
+        }
+        next = node;
+        node->prev = this;
+    }
+};
+
 struct funcChainInf {
     int priority;
     u_int flags;
     ChainCallback callback;
     ChainCallback addedCallback;
     ChainCallback deletedCallback;
+    LinkInf node;
+    void *arg;
+    void setCallback(ChainCallback newCallback) {
+        callback = newCallback;
+        addedCallback = NULL;
+        deletedCallback = NULL;
+    }
+    funcChainInf();
+    funcChainInf(ChainCallback newCallback);
     ~funcChainInf();
+};
+
+struct FuncCtrlInf {
+    funcChainInf updateHead;
+    funcChainInf drawHead;
+    FuncCtrlInf();
+    int addUpdate(funcChainInf *entry, int priority);
 };
 
 // latter portion of the file
@@ -57,7 +92,7 @@ struct TimerInf {
     GameSpeedInf *speed;
     u_int flags;
     TimerInf();
-    void setGameSpeed(GameSpeedInf &newSpeed);
+    void setGameSpeed(GameSpeedInf *newSpeed);
     void add(float amount);
     int increment();
     float getSpeedScale();
@@ -78,7 +113,7 @@ float addAngle(float angle, float delta);
 
 float normalizeAngle(float angle);
 
-void rotateVector(D3DXVECTOR3 &in, D3DXVECTOR3 &out, float angle);
+void rotateVector(D3DXVECTOR3 *in, D3DXVECTOR3 *out, float angle);
 
 bool checkWindowClass(char *className);
 

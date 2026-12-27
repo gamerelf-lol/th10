@@ -1,10 +1,53 @@
 #include "core/zunlib.h"
+#include "game/mother.h"
+
+funcChainInf::funcChainInf() {
+    callback = NULL;
+    addedCallback = NULL;
+    deletedCallback = NULL;
+    priority = 0;
+    flags &= ~1;
+    node.initialize(this);
+}
+
+// unused
+funcChainInf::funcChainInf(ChainCallback newCallback) {
+    setCallback(newCallback);
+    priority = 0;
+    flags &= ~1;
+    node.initialize(this);
+}
 
 funcChainInf::~funcChainInf() {
     callback = NULL;
     addedCallback = NULL;
     deletedCallback = NULL;
 }
+
+FuncCtrlInf::FuncCtrlInf() {
+}
+
+int FuncCtrlInf::addUpdate(funcChainInf *entry, int priority) {
+    int result = 0;
+    if (entry->addedCallback != NULL) {
+        result = entry->addedCallback(entry->arg);
+        entry->addedCallback = NULL;
+    }
+    g_Mother.enterLock(0);
+    entry->priority = priority;
+    LinkInf *curr = &updateHead.node;
+    while (curr->next != NULL) {
+        if (((funcChainInf *)curr->next->owner)->priority >= priority) {
+            break;
+        }
+        curr = curr->next;
+    }
+    curr->insertAfter(&entry->node);
+    g_Mother.leaveLock(0);
+    return result;
+}
+
+// latter portion of the file
 
 u_short RngInf::randShort() {
     u_short temp = (seed ^ 0x9630) - 0x6553;
@@ -76,11 +119,11 @@ float normalizeAngle(float angle) {
     return angle;
 }
 
-void rotateVector(D3DXVECTOR3 &in, D3DXVECTOR3 &out, float angle) {
+void rotateVector(D3DXVECTOR3 *in, D3DXVECTOR3 *out, float angle) {
     float sin = sinf(angle);
     float cos = cosf(angle);
-    out.x = cos * in.x - sin * in.y;
-    out.y = sin * in.x + cos * in.y;
+    out->x = cos * in->x - sin * in->y;
+    out->y = sin * in->x + cos * in->y;
 }
 
 // unused
@@ -168,11 +211,11 @@ TimerInf::TimerInf() {
 }
 
 // unused
-void TimerInf::setGameSpeed(GameSpeedInf &newSpeed) {
+void TimerInf::setGameSpeed(GameSpeedInf *newSpeed) {
     if (speed != NULL) {
         speed->numTimers--;
     }
-    speed = &newSpeed;
+    speed = newSpeed;
 }
 
 void TimerInf::add(float amount) {
