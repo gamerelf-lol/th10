@@ -50,6 +50,7 @@ struct FuncCtrlInf {
     funcChainInf drawHead;
     FuncCtrlInf();
     int addUpdate(funcChainInf *entry, int priority);
+    int addDraw(funcChainInf *entry, int priority);
 };
 
 // latter portion of the file

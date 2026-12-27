@@ -47,6 +47,26 @@ int FuncCtrlInf::addUpdate(funcChainInf *entry, int priority) {
     return result;
 }
 
+int FuncCtrlInf::addDraw(funcChainInf *entry, int priority) {
+    int result = 0;
+    if (entry->addedCallback != NULL) {
+        result = entry->addedCallback(entry->arg);
+        entry->addedCallback = NULL;
+    }
+    g_Mother.enterLock(0);
+    entry->priority = priority;
+    LinkInf *curr = &drawHead.node;
+    while (curr->next != NULL) {
+        if (((funcChainInf *)curr->next->owner)->priority >= priority) {
+            break;
+        }
+        curr = curr->next;
+    }
+    curr->insertAfter(&entry->node);
+    g_Mother.leaveLock(0);
+    return result;
+}
+
 // latter portion of the file
 
 u_short RngInf::randShort() {
