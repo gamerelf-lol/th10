@@ -73,6 +73,8 @@ struct FuncCtrlInf {
     FuncCtrlInf();
     int runUpdate();
     int runDraw();
+    void clearList(funcChainInf *head);
+    void lockAndRemove(funcChainInf *entry);
     void remove(funcChainInf *entry);
     int addUpdate(funcChainInf *entry, int priority);
     int addDraw(funcChainInf *entry, int priority);

@@ -154,6 +154,25 @@ int FuncCtrlInf::runDraw() {
         return numDrawn;
 }
 
+void FuncCtrlInf::clearList(funcChainInf *head) {
+    LinkInf *node = head->node.next;
+    while (node != NULL) {
+        LinkInf *next = node->next;
+        funcChainInf *entry = (funcChainInf *)node->owner;
+        lockAndRemove(entry);
+        node = next;
+    }
+}
+
+void FuncCtrlInf::lockAndRemove(funcChainInf *entry) {
+    if (entry == NULL) {
+        return;
+    }
+    g_Mother.enterLock(0);
+    remove(entry);
+    g_Mother.leaveLock(0);
+}
+
 void FuncCtrlInf::remove(funcChainInf *entry) {
     if (entry == NULL) {
         return;
