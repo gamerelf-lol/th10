@@ -12,6 +12,13 @@ typedef int (__fastcall *ChainCallback)(void *arg);
 #define CHAIN_CONTINUE 1
 #define CHAIN_REPEAT 2
 #define CHAIN_BREAK 3
+#define CHAIN_EXIT 4
+#define CHAIN_ERROR 5
+#define CHAIN_RESTART 6
+#define CHAIN_RUN_DELETED 7
+
+#define CHAIN_HEAP 1
+#define CHAIN_RUNNING 2
 
 struct LinkInf {
     void *owner;
@@ -64,6 +71,9 @@ struct FuncCtrlInf {
     funcChainInf updateHead;
     funcChainInf drawHead;
     FuncCtrlInf();
+    int runUpdate();
+    int runDraw();
+    void remove(funcChainInf *entry);
     int addUpdate(funcChainInf *entry, int priority);
     int addDraw(funcChainInf *entry, int priority);
 };

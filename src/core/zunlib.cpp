@@ -115,6 +115,45 @@ int FuncCtrlInf::runUpdate() {
         return numUpdated;
 }
 
+int FuncCtrlInf::runDraw() {
+    g_Mother.enterLock(0);
+    int numDrawn = 0;
+    LinkInf *node = drawHead.node.next;
+    while (node != NULL) {
+        LinkInf *next = node->next;
+        funcChainInf *entry = (funcChainInf *)node->owner;
+        if (entry->callback != NULL) {
+            executeAgain:
+                if (entry->flags & CHAIN_RUNNING) {
+                    g_Mother.leaveLock(0);
+                    int result = entry->callback(entry->arg);
+                    g_Mother.enterLock(0);
+                    switch (result) {
+                        case CHAIN_REMOVE:
+                            remove(entry);
+                            break;
+                        case CHAIN_REPEAT:
+                            goto executeAgain;
+                        case CHAIN_EXIT:
+                            numDrawn = 0;
+                            goto loopExit;
+                        case CHAIN_BREAK:
+                            numDrawn = 1;
+                            goto loopExit;
+                        case CHAIN_ERROR:
+                            numDrawn = -1;
+                            goto loopExit;
+                    }
+                }
+                numDrawn++;
+        }
+        node = next;
+    }
+    loopExit:
+        g_Mother.leaveLock(0);
+        return numDrawn;
+}
+
 void FuncCtrlInf::remove(funcChainInf *entry) {
     if (entry == NULL) {
         return;
