@@ -67,6 +67,81 @@ int FuncCtrlInf::addDraw(funcChainInf *entry, int priority) {
     return result;
 }
 
+int FuncCtrlInf::runUpdate() {
+    int numUpdated;
+    g_Mother.enterLock(0);
+    restart:
+        numUpdated = 0;
+        LinkInf *node = updateHead.node.next;
+        while (node != NULL) {
+            LinkInf *next = node->next;
+            funcChainInf *entry = (funcChainInf *)node->owner;
+            if (entry->callback != NULL) {
+                executeAgain:
+                    if (entry->flags & CHAIN_RUNNING) {
+                        g_Mother.leaveLock(0);
+                        int result = entry->callback(entry->arg);
+                        g_Mother.enterLock(0);
+                        switch (result) {
+                            case CHAIN_REMOVE:
+                                remove(entry);
+                                break;
+                            case CHAIN_REPEAT:
+                                goto executeAgain;
+                            case CHAIN_EXIT:
+                                numUpdated = 0;
+                                goto loopExit;
+                            case CHAIN_BREAK:
+                                numUpdated = 1;
+                                goto loopExit;
+                            case CHAIN_ERROR:
+                                numUpdated = -1;
+                                goto loopExit;
+                            case CHAIN_RESTART:
+                                goto restart;
+                            case CHAIN_RUN_DELETED:
+                                if (entry->deletedCallback != NULL) {
+                                    entry->deletedCallback(entry->arg);
+                                }
+                                break;
+                        }
+                    }
+                    numUpdated++;
+            }
+            node = next;
+        }
+    loopExit:
+        g_Mother.leaveLock(0);
+        return numUpdated;
+}
+
+void FuncCtrlInf::remove(funcChainInf *entry) {
+    if (entry == NULL) {
+        return;
+    }
+    LinkInf *node = &updateHead.node;
+    while (node != NULL && node->owner != entry) {
+        node = node->next;
+    }
+    if (node == NULL) {
+        node = &drawHead.node;
+        while (node != NULL && node->owner != entry) {
+            node = node->next;
+        }
+        if (node == NULL) {
+            return;
+        }
+    }
+    if (node->prev == NULL) {
+        return;
+    }
+    node->unlink();
+    entry->callback = NULL;
+    if (entry->flags & CHAIN_HEAP) {
+        delete entry;
+    }
+}
+
 // latter portion of the file
 
 u_short RngInf::randShort() {
@@ -158,8 +233,6 @@ int getWindowsVersion() {
     info.dwOSVersionInfoSize = sizeof(OSVERSIONINFO);
     GetVersionEx(&info);
     switch (info.dwPlatformId) {
-        default:
-            return -1;
         case VER_PLATFORM_WIN32s:
             return 31;
         case VER_PLATFORM_WIN32_WINDOWS:
@@ -175,6 +248,8 @@ int getWindowsVersion() {
                 return 2000;
             }
             return info.dwMajorVersion * 1000 + info.dwMinorVersion * 10;
+        default:
+            return -1;
     }
 }
 

@@ -8,12 +8,27 @@
 
 typedef int (__fastcall *ChainCallback)(void *arg);
 
+#define CHAIN_REMOVE 0
+#define CHAIN_CONTINUE 1
+#define CHAIN_REPEAT 2
+#define CHAIN_BREAK 3
+
 struct LinkInf {
     void *owner;
     LinkInf *next;
     LinkInf *prev;
     void initialize(void *newOwner) {
         owner = newOwner;
+        next = NULL;
+        prev = NULL;
+    }
+    void unlink() {
+        if (next != NULL) {
+            next->prev = prev;
+        }
+        if (prev != NULL) {
+            prev->next = next;
+        }
         next = NULL;
         prev = NULL;
     }
