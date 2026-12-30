@@ -1,3 +1,5 @@
+#pragma once
+
 #include <windows.h>
 #include <limits.h>
 #include <math.h>
@@ -74,6 +76,7 @@ struct FuncCtrlInf {
     int runUpdate();
     int runDraw();
     void clearList(funcChainInf *head);
+    void removeAll();
     void lockAndRemove(funcChainInf *entry);
     void remove(funcChainInf *entry);
     int addUpdate(funcChainInf *entry, int priority);
@@ -131,8 +134,11 @@ struct WorkerThreadInf {
     u_int threadId;
     int stopRequested;
     int running;
+    int unused;
+    void *entryPoint;
     WorkerThreadInf();
     virtual ~WorkerThreadInf();
+    void stop();
 };
 
 // latter portion of the file

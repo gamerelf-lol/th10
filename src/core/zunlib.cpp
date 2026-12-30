@@ -164,6 +164,12 @@ void FuncCtrlInf::clearList(funcChainInf *head) {
     }
 }
 
+void FuncCtrlInf::removeAll() {
+    g_Mother.stopSubThread();
+    clearList(&updateHead);
+    clearList(&drawHead);
+}
+
 void FuncCtrlInf::lockAndRemove(funcChainInf *entry) {
     if (entry == NULL) {
         return;
@@ -455,6 +461,22 @@ WorkerThreadInf::WorkerThreadInf() {
     running = 0;
 }
 
-// placeholder
 WorkerThreadInf::~WorkerThreadInf() {
+    stop();
+}
+
+void WorkerThreadInf::stop() {
+    if (thread == NULL) {
+        return;
+    }
+    stopRequested = 1;
+    running = 0;
+    while (WaitForSingleObject(thread, 200) == WAIT_TIMEOUT) {
+        stopRequested = 1;
+        running = 0;
+        Sleep(1);
+    }
+    CloseHandle(thread);
+    thread = NULL;
+    entryPoint = NULL;
 }
