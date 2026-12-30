@@ -170,6 +170,13 @@ void FuncCtrlInf::removeAll() {
     clearList(&drawHead);
 }
 
+funcChainInf *FuncCtrlInf::createEntry(ChainCallback callback) {
+    funcChainInf *entry = new funcChainInf;
+    entry->setCallback(callback);
+    entry->flags |= CHAIN_HEAP;
+    return entry;
+}
+
 void FuncCtrlInf::lockAndRemove(funcChainInf *entry) {
     if (entry == NULL) {
         return;
