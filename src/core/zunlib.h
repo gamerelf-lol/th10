@@ -3,6 +3,7 @@
 #include <windows.h>
 #include <limits.h>
 #include <math.h>
+#include <stdio.h>
 #include <d3dx9.h>
 
 #define PI 3.14159265f
@@ -89,6 +90,20 @@ struct FuncCtrlInf {
 };
 
 extern FuncCtrlInf *g_FuncCtrl;
+
+struct LogInf {
+    char buffer[0x2000];
+    char *bufferEnd;
+    u_char fatal;
+    char *append(char *format, ...);
+};
+
+extern LogInf g_Log;
+extern JOYCAPS g_JoystickCaps[2];
+
+#define LOG_NO_JOYSTICK "使えるパッドが存在しないようです、残念\r\n"
+
+u_short detectJoystick();
 
 // latter portion of the file
 

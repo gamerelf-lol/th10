@@ -245,6 +245,34 @@ funcChainInf *FuncCtrlInf::registerDrawStopped(void *arg, int priority, ChainCal
     return entry;
 }
 
+u_short detectJoystick() {
+    JOYINFOEX info;
+    info.dwSize = sizeof(info);
+    info.dwFlags = JOY_RETURNALL;
+    if (joyGetPosEx(0, &info) != JOYERR_NOERROR && joyGetPosEx(1, &info) != JOYERR_NOERROR) {
+        g_Log.append(LOG_NO_JOYSTICK);
+        return 1;
+    }
+    joyGetDevCaps(0, g_JoystickCaps, sizeof(JOYCAPS));
+    return 0;
+}
+
+char *LogInf::append(char *format, ...) {
+    char text[0x2000];
+    va_list args;
+    g_Mother.enterLock(3);
+    va_start(args, format);
+    vsprintf(text, format, args);
+    size_t length = strlen(text);
+    if (bufferEnd + length < &buffer[sizeof(buffer) - 1]) {
+        strcpy(bufferEnd, text);
+        bufferEnd += length;
+        *bufferEnd = '\0';
+    }
+    g_Mother.leaveLock(3);
+    return format;
+}
+
 // latter portion of the file
 
 u_short RngInf::randShort() {
