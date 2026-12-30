@@ -213,6 +213,38 @@ void FuncCtrlInf::remove(funcChainInf *entry) {
     }
 }
 
+funcChainInf *FuncCtrlInf::registerUpdate(void *arg, int priority, ChainCallback callback) {
+    funcChainInf *entry = createEntry(callback);
+    entry->arg = arg;
+    entry->flags |= CHAIN_RUNNING;
+    g_FuncCtrl->addUpdate(entry, priority);
+    return entry;
+}
+
+funcChainInf *FuncCtrlInf::registerDraw(void *arg, int priority, ChainCallback callback) {
+    funcChainInf *entry = createEntry(callback);
+    entry->arg = arg;
+    entry->flags |= CHAIN_RUNNING;
+    g_FuncCtrl->addDraw(entry, priority);
+    return entry;
+}
+
+funcChainInf *FuncCtrlInf::registerUpdateStopped(void *arg, int priority, ChainCallback callback) {
+    funcChainInf *entry = createEntry(callback);
+    entry->arg = arg;
+    entry->flags &= ~CHAIN_RUNNING;
+    g_FuncCtrl->addUpdate(entry, priority);
+    return entry;
+}
+
+funcChainInf *FuncCtrlInf::registerDrawStopped(void *arg, int priority, ChainCallback callback) {
+    funcChainInf *entry = createEntry(callback);
+    entry->arg = arg;
+    entry->flags &= ~CHAIN_RUNNING;
+    g_FuncCtrl->addDraw(entry, priority);
+    return entry;
+}
+
 // latter portion of the file
 
 u_short RngInf::randShort() {

@@ -77,12 +77,18 @@ struct FuncCtrlInf {
     int runDraw();
     void clearList(funcChainInf *head);
     void removeAll();
-    funcChainInf *createEntry(ChainCallback callback);
+    static funcChainInf *createEntry(ChainCallback callback);
     void lockAndRemove(funcChainInf *entry);
     void remove(funcChainInf *entry);
+    static funcChainInf *registerUpdate(void *arg, int priority, ChainCallback callback);
+    static funcChainInf *registerDraw(void *arg, int priority, ChainCallback callback);
+    static funcChainInf *registerUpdateStopped(void *arg, int priority, ChainCallback callback);
+    static funcChainInf *registerDrawStopped(void *arg, int priority, ChainCallback callback);
     int addUpdate(funcChainInf *entry, int priority);
     int addDraw(funcChainInf *entry, int priority);
 };
+
+extern FuncCtrlInf *g_FuncCtrl;
 
 // latter portion of the file
 
